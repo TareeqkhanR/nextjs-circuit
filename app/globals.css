@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bar: 54px;
+  --box: 248px;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #252d48; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #334060; }
+
+/* ── Status dot animations ── */
+.status-running {
+  background: #00ff88;
+  box-shadow: 0 0 8px #00ff88;
+  animation: blink 1s ease-in-out infinite;
+}
+.status-idle   { background: #3d4a6a; }
+.status-error  { background: #ff4466; box-shadow: 0 0 8px #ff4466; }
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.45; }
+}
+
+/* ── Wire banner slide-up ── */
+@keyframes slideUp {
+  from { transform: translateX(-50%) translateY(20px); opacity: 0; }
+  to   { transform: translateX(-50%) translateY(0);   opacity: 1; }
+}
+.wire-banner { animation: slideUp 0.28s ease forwards; }
+
+/* ── Props panel fade-in ── */
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.props-panel { animation: fadeDown 0.2s ease forwards; }
+
+/* ── Canvas ── */
+#three-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+}
+
+/* ── Tool item active ring ── */
+.tool-active {
+  background: rgba(0, 229, 255, 0.1);
+  border-color: #00e5ff !important;
+}
